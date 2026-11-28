@@ -1,0 +1,53 @@
+# Python bytecode & caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments & local secrets
+.venv/
+venv/
+.env
+kaggle.json
+
+# Upstream reference codebase (already excluded from new untracked additions)
+PGC/
+
+# Logs
+*.log
+
+# Images
+*.png
+
+# Large datasets, cached tensors, model weights, checkpoints, and run outputs
+data/
+DF40/
+pretrained_dino/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.zip
+*.mp4
+
+# Ignore all run outputs except the 4 winning best.pth checkpoints
+outputs/**
+!outputs/
+!outputs/p1/
+!outputs/p1/seed0/
+!outputs/p1/seed0/best.pth
+!outputs/p2/
+!outputs/p2/seed0/
+!outputs/p2/seed0/best.pth
+!outputs/p3/
+!outputs/p3/seed0/
+!outputs/p3/seed0/best.pth
+!outputs/p4/
+!outputs/p4/seed0/
+!outputs/p4/seed0/best.pth

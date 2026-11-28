@@ -1,0 +1,5 @@
+inherit: base.yaml
+name: p4
+pipeline: p4
+eval:
+  batch_size: 8                         # 8 clips = 64 frames, matching P1-P3 eval memory

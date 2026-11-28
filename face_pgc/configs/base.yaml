@@ -1,0 +1,46 @@
+# Shared settings for every pipeline. Pipeline files only override what differs.
+# Paths default to ../ (Studio home) and expand ${FACE_PGC_DRIVE}, ${FACE_PGC_CACHE}, etc. for 2-Studio Drive sharing.
+name: base
+pipeline: p3
+seed: 0
+
+paths:
+  cache_dir: ${FACE_PGC_CACHE:-${FACE_PGC_DRIVE:-..}/data/cache/c23}          # train.npy / val.npy / test.npy + csv
+  c40_cache_dir: ${FACE_PGC_C40_CACHE:-${FACE_PGC_DRIVE:-..}/data/cache/c40_test} # optional; test split only
+  outputs: ${FACE_PGC_OUTPUTS:-${FACE_PGC_DRIVE:-..}/outputs}
+
+data:
+  n_frames: 8
+  image_size: 224
+  num_workers: auto                     # auto = number of CPU cores (max 8)
+
+model:
+  dino_variant: dinov2-large            # switch ALL pipelines to dinov2-base if the sanity run says so
+  dino_pretrained_root: ${FACE_PGC_DINO_ROOT:-${FACE_PGC_DRIVE:-..}/pretrained_dino}
+  lora_rank: 8
+  lora_alpha: 1.0
+  lora_dropout: 0.1
+  tau_rgb: 0.5
+  tau_res: 0.5
+  gradient_checkpointing: auto          # auto = on when GPU memory < 40 GB
+  temporal: {d_model: 512, n_layers: 2, n_heads: 8, dropout: 0.1}
+
+train:
+  max_epochs: 10
+  effective_batch_frames: 32            # the same on every GPU; reached by gradient accumulation
+  micro_batch: auto                     # samples per forward pass (frames for P1–P3, clips for P4)
+  optim: adamw
+  lr: 5.0e-5
+  weight_decay: 0.05
+  label_smoothing: 0.1
+  max_grad_norm: 1.0
+  warmup_frac: 0.05
+  eta_min_frac: 0.01
+  precision: auto                       # bf16 on A100/L4/A10G, fp16 on T4
+  log_every: 20
+  max_minutes: 180                      # time budget per run
+  early_stopping: {patience: 3, min_delta: 0.001}
+  divergence: {factor: 3.0, ema: 0.98, warmup: 100}
+
+eval:
+  batch_size: 64

@@ -1,0 +1,11 @@
+# Sanity run: 1 epoch on the 10% cache (made with scripts/subset_cache.py), to measure speed and memory
+# and test resume. Run it for each pipeline you want timing for, e.g.:
+#   python -m face_pgc.scripts.train --config sanity --set pipeline=p3 name=sanity/p3
+inherit: base.yaml
+name: sanity/p3
+paths:
+  cache_dir: ${FACE_PGC_SANITY_CACHE:-${FACE_PGC_DRIVE:-..}/data/cache_sanity/c23}
+train:
+  max_epochs: 1
+  max_minutes: 30
+  divergence: {factor: 3.0, ema: 0.98, warmup: 20}

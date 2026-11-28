@@ -1,0 +1,13 @@
+face_pgc includes code derived from PGC: Peak-Guided Calibration for
+Generalizable AI-Generated Image Detection (Zhou et al., ICML 2026),
+https://github.com/xiaoyu6868/PGC, licensed under the Apache License 2.0.
+A copy of that license is in PGC/LICENSE.
+
+Derived files (each one has a header describing what was changed):
+  face_pgc/models/pgc_core/residual_extractor.py   (unchanged logic)
+  face_pgc/models/pgc_core/residual_stream.py      (unchanged logic)
+  face_pgc/models/pgc_core/peak_calibration.py     (added mean pooling and score-map output)
+  face_pgc/models/pgc_core/lora.py                 (layer count for checks; safe iteration)
+  face_pgc/data/transforms.py                      (added a clip-consistent transform)
+  face_pgc/utils/metrics.py                        (added F1, EER, balanced accuracy, thresholding)
+  face_pgc/engine/trainer.py                       (same step logic; fixes listed in the file)

@@ -1,0 +1,27 @@
+# Job queue for run_queue.py, in priority order (most important first).
+# Fill in price_per_hour from the Studio's machine picker before running --estimate.
+budget:
+  price_per_hour: 3.02        # credits per hour of the GPU machine you are using (e.g. read from Lightning)
+  credit_limit: 25.5          # 34 credits minus a ~25% reserve; the queue stops before going over
+  ledger: ${FACE_PGC_OUTPUTS:-${FACE_PGC_DRIVE:-..}/outputs}/credit_ledger.json
+
+jobs:
+  # 1. Frame-level ablation + control, seed 0
+  - {config: p1, seed: 0}
+  - {config: p2, seed: 0}
+  - {config: p3, seed: 0}
+  - {config: p3_mean, seed: 0}
+  # 2. Temporal extension, seed 0
+  - {config: p4, seed: 0}
+  # 3. Extra seeds for the key comparison (P3 vs P2)
+  - {config: p2, seed: 1}
+  - {config: p3, seed: 1}
+  - {config: p2, seed: 2}
+  - {config: p3, seed: 2}
+  # 4. The rest
+  - {config: p1, seed: 1}
+  - {config: p3_mean, seed: 1}
+  - {config: p4, seed: 1}
+  - {config: p1, seed: 2}
+  - {config: p3_mean, seed: 2}
+  - {config: p4, seed: 2}

@@ -1,0 +1,14 @@
+# Use the PyTorch that the Lightning Studio image already has (torch>=2.5 with CUDA); don't reinstall it.
+# Then:   pip install -r face_pgc/requirements.txt
+#         pip install --no-deps facenet-pytorch==2.6.0      (its own pins would downgrade torch and numpy)
+transformers==4.57.6
+huggingface-hub==0.36.0
+numpy==2.2.6
+scikit-learn==1.7.2
+pandas>=2.2
+Pillow>=10.0
+opencv-python-headless>=4.10
+pyyaml>=6.0
+tqdm==4.67.1
+kaggle>=1.6.17
+pytest>=8.0
